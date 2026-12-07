@@ -6,21 +6,21 @@ Rather than relying on synthetic textbook scenarios, every incident in this repo
 
 ## Table of Contents
 
-- [Lab Architecture & Topology](#lab-architecture--topology)
-- [Tech Stack & Tools Used](#tech-stack--tools-used)
-- [Support & Documentation Workflow](#support--documentation-workflow)
-- [Helpdesk Dashboard & SLA Report](#helpdesk-dashboard--sla-report)
+- [Lab Architecture & Topology](#lab-architecture-topology)
+- [Tech Stack & Tools Used](#tech-stack-tools-used)
+- [Support & Documentation Workflow](#support-documentation-workflow)
+- [Helpdesk Dashboard & SLA Report](#helpdesk-dashboard-sla-report)
 - [Resolved Ticket Gallery](#resolved-ticket-gallery)
   - [Tier 1 Support Tickets (IT Support)](#tier-1-support-tickets-it-support)
-  - [Tier 1 → Tier 2 Escalated Incident (IT Support → Network Team)](#tier-1--tier-2-escalated-incident-it-support--network-team)
+  - [Tier 1 → Tier 2 Escalated Incident (IT Support → Network Team)](#tier-1-tier-2-escalated-incident-it-support-network-team)
 - [Knowledge Base (KB) Documentation](#knowledge-base-kb-documentation)
-  - [Public: Account & Access](#public-account--access)
+  - [Public: Account & Access](#public-account-access)
   - [Public: Printing & Network](#public-printing--network)
   - [Internal: Agent SOP Runbook](#internal-agent-sop-runbook)
   - [Screenshots](#screenshots)
 
 ---
-
+<a id="lab-architecture-topology"></a>
 ## Lab Architecture & Topology
 
 All virtual machines run on an isolated host-only VirtualBox network (`LabNet — 192.168.100.0/24`) alongside a local XAMPP stack hosting the osTicket portal and MySQL database.
@@ -55,7 +55,7 @@ All virtual machines run on an isolated host-only VirtualBox network (`LabNet �
 ```
 
 ---
-
+<a id="tech-stack-tools-used"></a>
 ## Tech Stack & Tools Used
 
 | Category | Technologies |
@@ -67,7 +67,7 @@ All virtual machines run on an isolated host-only VirtualBox network (`LabNet �
 | **Virtualization & Web Stack** | Oracle VM VirtualBox (`192.168.100.0/24`), XAMPP (Apache, PHP 8.x, MySQL/MariaDB) |
 
 ---
-
+<a id="support-documentation-workflow"></a>
 ## Support & Documentation Workflow
 
 Every ticket followed a standardized, real-world helpdesk lifecycle:
@@ -89,7 +89,7 @@ Every ticket followed a standardized, real-world helpdesk lifecycle:
    Users received jargon-free updates with self-service Knowledge Base links, followed by verification and formal ticket closure.
 
 ---
-
+<a id="helpdesk-dashboard-sla-report"></a>
 ## Helpdesk Dashboard & SLA Report
 
 Overview of ticket volume, response/service times, and department resolution metrics captured from the osTicket Agent Dashboard:
@@ -97,9 +97,9 @@ Overview of ticket volume, response/service times, and department resolution met
 ![osTicket Agent Dashboard](screenshots/03-Dashboard/dashboard-preview.png)
 
 ---
-
+<a id="resolved-ticket-gallery"></a>
 ## Resolved Ticket Gallery
-
+<a id="tier-1-support-tickets-it-support"></a>
 ### Tier 1 Support Tickets (IT Support)
 
 | Ticket | Scenario | Priority | Root Cause & Resolution Summary | Images |
@@ -109,37 +109,44 @@ Overview of ticket volume, response/service times, and department resolution met
 | **#03** | Stuck Print Queue & Paused Printer (`maria.santos`) | Normal | Stopped Spooler via PowerShell (`Stop-Service Spooler -Force`), cleared locked `.SPL`/`.SHD` files in `C:\Windows\System32\spool\PRINTERS`, restarted Spooler, and unchecked Pause Printing. | [Header](screenshots/01-Tickets/t3-header-01.png) · [Thread](screenshots/01-Tickets/t3-thread-02.png.png) · [Closed](screenshots/01-Tickets/t3-resolved-03.png.png) |
 | **#04** | Network Printer Offline / Error (HP LaserJet 4001 - Sales) | High | Confirmed stale Standard TCP/IP port (`192.168.100.250`) timed out on ping; created a new TCP/IP port pointing to the printer's active IP, reassigned HP LaserJet 4001 - Sales, and restarted the stalled job. | [Header](screenshots/01-Tickets/t4-header-01.png) · [Thread](screenshots/01-Tickets/t4-thread-02.png) · [Closed](screenshots/01-Tickets/t4-resolved-03.png) |
 | **#05** | Internet Down; Internal Shares Work (`john.cruz`) | High | Diagnosed via `ipconfig` and `ping` that `DESKTOP-1KNRB3J` had an invalid static Default Gateway (`192.168.100.254`); restored the valid gateway IP and verified ICMP connectivity to both gateway and `8.8.8.8`. | [Header](screenshots/01-Tickets/t5-header-01.png) · [Thread](screenshots/01-Tickets/t5-thread-02.png) · [Closed](screenshots/01-Tickets/t5-resolved-03.png) |
-
+<a id="tier-1-tier-2-escalated-incident-it-support-network-team"></a>
 ### Tier 1 → Tier 2 Escalated Incident (IT Support → Network Team)
 
-| Ticket | Scenario | Priority | Escalation & Resolution Summary | Evidence |
+| Ticket | Scenario | Priority | Escalation & Resolution Summary | Images |
 |---|---|---|---|---|
 | **#06** | Site-Wide Network Outage (`169.254.x.x` APIPA) | Emergency | Tier 1 isolated APIPA addressing and `ipconfig /renew` timeouts on `DESKTOP-1KNRB3J` across multiple rebooted workstations, escalating to Network Team (Tier 2). Tier 2 confirmed `DHCPServer` stopped on `DC01` (Event ID 7036), restarted the service, and verified lease renewal. | [Header](screenshots/02-Escalation/escalation-01-header.png) · [T1 Handoff](screenshots/02-Escalation/escalation-02-handoff.png) · [T2 Fix](screenshots/02-Escalation/escalation-resolution.png) · [Closed](screenshots/02-Escalation/escalation-resolved.png) |
 
 ---
-
+<a id="knowledge-base-kb-documentation"></a>
 ## Knowledge Base (KB) Documentation
 
 To reduce repeat Tier 1 ticket volume and standardize internal troubleshooting, **5 Public end-user guides** and **1 Internal agent runbook** were authored.
-
+<a id="public-account-access"></a>
 ### Public: Account & Access
 
 1. How to Unlock Your Windows Account or Reset a Forgotten Password
 2. Fixing "Access Is Denied" When Opening a Shared Network Folder
-
+<a id="public-printing--network"></a>
 ### Public: Printing & Network
 
 3. Clearing a Stuck Print Queue on Your Windows Computer
 4. Troubleshooting a Printer Showing "Offline" or "Error - Printing"
 5. What to Do When Websites Won't Load or Network Drives Won't Open
-
+<a id="internal-agent-sop-runbook"></a>
 ### Internal: Agent SOP Runbook
 
 6. Repairing the Active Directory Workstation Trust Relationship (`Test-ComputerSecureChannel -Repair`)
-
+<a id="screenshots"></a>
 ### Screenshots
 
-| Public Self-Service KB Article | Public Self-Service KB Article |
-|---|---|
-| ![Public KB Article](screenshots/04-Knowledge-Base/kb-01-article.png) | 
-![Public KB Article](screenshots/04-Knowledge-Base/kb-02-article.png) |
+| Public Self-Service KB Articles |
+|---|
+| ![KB Article 1](screenshots/04-Knowledge-Base/kb-01-article.png) |
+| ![KB Article 2](screenshots/04-Knowledge-Base/kb-02-article.png) |
+| ![KB Article 3](screenshots/04-Knowledge-Base/kb-03-article.png) |
+| ![KB Article 4](screenshots/04-Knowledge-Base/kb-04-article.png) |
+| ![KB Article 5](screenshots/04-Knowledge-Base/kb-05-article.png) |
+
+| Internal IT Runbooks |
+|---|
+| ![KB Article 6](screenshots/04-Knowledge-Base/kb-06-article.png) |
