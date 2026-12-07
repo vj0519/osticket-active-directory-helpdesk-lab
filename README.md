@@ -102,7 +102,7 @@ Overview of ticket volume, response/service times, and department resolution met
 
 ### Tier 1 Support Tickets (IT Support)
 
-| Ticket | Scenario | Priority | Root Cause & Resolution Summary | Evidence |
+| Ticket | Scenario | Priority | Root Cause & Resolution Summary | Images |
 |---|---|---|---|---|
 | **#01** | Forgotten Domain Password (`john.cruz` — HR) | Normal | Verified user identity and confirmed active/unlocked account in ADUC on `DC01`; reset password with "User must change password at next logon" enabled and delivered temporary credentials out-of-band. | [Header](screenshots/01-Tickets/t1-header-01.png) · [Thread](screenshots/01-Tickets/t1-thread-02.png) · [Closed](screenshots/01-Tickets/t1-resolved-03.png) |
 | **#02** | Shared Folder Access Denied (`\\DC01\Sales` — `elena.reyes`) | High | Verified SMB share visibility (`net view \\DC01`) and NTFS permissions (`C:\Shares\Sales`); added `elena.reyes` to `Sales_Group` in ADUC on `DC01` to grant Modify access. | [Header](screenshots/01-Tickets/t2-header-01.png) · [Thread](screenshots/01-Tickets/t2-thread-02.png) · [Closed](screenshots/01-Tickets/t2-resolved-03.png) |
@@ -141,4 +141,5 @@ To reduce repeat Tier 1 ticket volume and standardize internal troubleshooting, 
 
 | Public Self-Service KB Article | Public Self-Service KB Article |
 |---|---|
-| ![Public KB Article](screenshots/04-Knowledge-Base/kb-01-article.png) | ![Public KB Article](screenshots/03-KB/kb-02-article.png) |
+| ![Public KB Article](screenshots/04-Knowledge-Base/kb-01-article.png) | 
+![Public KB Article](screenshots/04-Knowledge-Base/kb-02-article.png) |
